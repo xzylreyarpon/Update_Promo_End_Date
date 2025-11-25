@@ -1,0 +1,43 @@
+﻿<div class="inner-forms">
+    <div class="wrapper row">
+        <section class="forms">
+            <table id="tblUserAccess" style="width: 100%;" class="table table-hover" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Organization</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalAddUserAccess" tabindex="-1" role="dialog" aria-labelledby="modalAddUserAccessLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalAddUserAccessLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <label for="cbxUsers">User</label>
+                <select id="cbxUsers" class="selectpicker" data-title="Select User" data-live-search="true" style="width: 100%"></select>
+                <label for="cbxUserAccessRole">Role</label>
+                <select id="cbxUserAccessRole" class="selectpicker" data-title="Select Role" data-live-search="true" style="width: 100%"></select>
+                <label for="cbxUserAccessOrg">Organization</label>
+                <select id="cbxUserAccessOrg" class="selectpicker" data-title="Select Organization" data-live-search="true" style="width: 100%"></select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button id="btnSubmitUserAccess" btn-process="add" type="button" class="btn btn-primary"><i class="fa fa-check" aria-hidden="true"></i> Grant</button>
+            </div>
+        </div>
+    </div>
+</div>

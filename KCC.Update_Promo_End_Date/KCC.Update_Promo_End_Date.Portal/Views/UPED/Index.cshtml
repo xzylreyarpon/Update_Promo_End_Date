@@ -1,0 +1,282 @@
+﻿@model List<KCC.Update_Promo_End_Date.Core.Model.UpedModel>
+@{
+    ViewBag.Title = "Update Promo End Date";
+}
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm rounded-3 compact-card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Update Promo End Date</h5>
+        </div>
+
+        <div class="p-3">
+            <div class="input-group w-100 w-md-50 mx-auto">
+                <span class="input-group-text">Promo Display ID</span>
+                <input type="text" class="form-control" id="promoDisplayIdSearch" autocomplete="off" placeholder="Enter Promo Display ID">
+                <button class="btn btn-light" id="searchButton">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="card-body collapse" id="promoDetailsContainer">
+            @*<form>
+                    <div class="row gy-2 gx-3">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6 d-flex justify-content-end">
+                            <div class="input-group" style="max-width: 200px;">
+                                <span class="input-group-text">CRT-</span>
+                                <input type="text" class="form-control" id="ticketNo" name="ticket_no" maxlength="10" autocomplete="off" placeholder="Ex. 12345">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Promo Display ID</label>
+                            <input type="text" class="form-control" id="promoDisplayIdDisplay" disabled>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Promo ID</label>
+                            <input type="text" class="form-control" id="promoIdDisplay" disabled>
+                            <br />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Start Date</label>
+                            <input type="text" class="form-control" id="startDateDisplay" disabled>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">End Date</label>
+                            <input type="text" class="form-control" id="endDateDisplay" disabled>
+                            <br />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="promoDescription" rows="2" disabled></textarea>
+                        </div>
+                        <div class="col-12 d-flex justify-content-end mt-2">
+                            <button type="button" class="btn btn-primary px-4" id="updateButton">UPDATE</button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="button" class="btn btn-primary px-4" id="updateButton">UPDATE</button>
+                    </div>
+                </form>*@
+            @{
+                if (Model != null && Model.Any())
+                {
+                    <text>
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                            <div class="form-check ms-2 mb-2">
+                                <input type="checkbox" class="form-check-input" id="selectAllCheckbox" />
+                                <label class="form-check-label" for="selectAllCheckbox">Select All</label>
+                            </div>
+                            <!-- CRT Ticket Input -->
+                            <div class="input-group mb-2" style="max-width: 250px;">
+                                <span class="input-group-text">CRT-</span>
+                                <input type="text" class="form-control" id="ticketNo" name="ticket_no" maxlength="10" autocomplete="off" placeholder="Ex. 12345" />
+                                <button type="button" class="btn btn-outline-secondary" id="validateTicketBtn">Validate</button>
+                                @*<input type="hidden" id="currentUser" value="@ViewBag.Username" />*@
+                            </div>
+                            <small id="ticketValidationResult" class="text-muted ms-2"></small>
+                        </div>
+                    </text>
+
+                    foreach (var promo in Model)
+                    {
+                        <text>
+                            <div class="card mb-4 shadow-sm border border-primary">
+                                <div class="card-body">
+                                    <div class="row g-3 align-items-start">
+                                        <div class="col-12 col-md-1 text-center">
+                                            <div class="form-check mb-3 ms-3">
+                                                <div class="mb-2">
+                                                    <input class="form-check-input promo-checkbox" type="checkbox" id="checkbox-@promo.PromoDisplayId" />
+                                                    <label class="form-check-label" for="checkbox-@promo.PromoDisplayId">
+                                                        Select Promo
+                                                    </label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-5">
+                                            <div class="mb-2">
+                                                <label class="form-label mb-0">Promo Display ID</label>
+                                                <input type="text" class="form-control form-control-sm" value="@promo.PromoDisplayId" readonly />
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label mb-0">Start Date</label>
+                                                <input type="text" class="form-control form-control-sm" value="@promo.StartDate.ToString("yyyy-MM-dd")" readonly />
+                                            </div>
+                                            <div>
+                                                <label class="form-label mb-0">Description</label>
+                                                <textarea class="form-control form-control-sm" rows="2" readonly>@promo.Description</textarea>
+                                                <label class="form-label small">New End Date</label>
+                                                <input type="text"
+                                                       class="form-control form-control-sm new-end-date"
+                                                       placeholder="Select date"
+                                                       data-promo-id="@promo.PromoDisplayId"
+                                                       data-promo-id-value="@promo.PromoId"
+                                                       value="@promo.NewEndDate.ToString("yyyy-MM-dd")" />
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-5">
+                                            <div class="mb-2">
+                                                <label class="form-label mb-0">Promo ID</label>
+                                                <input type="text" class="form-control form-control-sm" value="@promo.PromoId" readonly />
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label mb-0">End Date</label>
+                                                <input type="text" class="form-control form-control-sm" value="@promo.NewEndDate.ToString("yyyy-MM-dd")" readonly />
+                                            </div>
+                                            <div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </text>
+                    }
+
+                    <text>
+                        <div class="row gy-2 gx-3 mt-3">
+                            <div class="col-12 d-flex justify-content-end">
+                                @*<button type="button" class="btn btn-primary btn-sm" id="updateButton">Update</button>*@
+                            </div>
+                        </div>
+                    </text>
+                }
+                else
+                {
+                    <text>
+                        <p class="text-muted">No valid promo records found.</p>
+                    </text>
+                }
+            }
+        </div>
+
+
+        <div class="card-footer small text-muted">
+            <div class="d-flex justify-content-between w-100">
+                <label class="system-copyright">© @DateTime.Now.Year - KCC Property Holdings Incorporated</label>
+                <div>
+                    <label class="system-version">Version No: @System.Configuration.ConfigurationManager.AppSettings["VersionNumber"]</label> <a href="#">User Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this just before the closing </body> tag or at the bottom of the .cshtml view -->
+
+<div class="modal fade" id="promoDetailsModal" tabindex="-1" aria-labelledby="promoDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="promoDetailsLabel">Promo Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="promoModalBody">
+                <!-- Promo data loaded dynamically here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Date Picker Modal -->
+<div class="modal fade" id="datePickerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Update End Date</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">New End Date</label>
+                <input type="text" class="form-control" id="newEndDateInput" placeholder="Select new end date">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" id="confirmUpdateBtn">Update</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Modal -->
+<div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm rounded-4">
+            <div class="modal-header bg-primary text-white rounded-top-4">
+                <h5 class="modal-title fw-semibold mb-0" id="notificationModalLabel">Notification</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center py-4 px-3">
+                <i class="fas fa-circle-info fa-2x text-primary mb-3 d-none" id="notificationIcon"></i>
+                <p id="notificationModalBody" class="fs-5 fw-semibold mb-0 text-dark">
+                    <!-- Message goes here -->
+                </p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center pb-4">
+                <button type="button" class="btn btn-outline-primary px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- All Data Modal -->
+<div class="modal fade" id="showAllUpedModal" tabindex="-1" aria-labelledby="showAllUpedModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable custom-wide-modal">
+        <div class="modal-content rounded-4 shadow">
+
+            <!-- Modal Header -->
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="showAllUpedModalLabel">Audit trail</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <table class="table table-bordered table-striped" id="upedAuditTable">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Promo Display ID</th>
+                            <th>Promo ID</th>
+                            <th>Old End Date</th>
+                            <th>New End Date</th>
+                            <th>Updated By</th>
+                            <th>Updated At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- JS will populate rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Modal Footer with Live DateTime -->
+            <div class="modal-footer w-100 d-flex justify-content-between align-items-center">
+                <small id="liveDateTime" class="text-muted fst-italic" style="font-size: 1.0rem"></small>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Styles {
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+    <link href="~/Content/css/pages/uped/uped.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window._uped_username = '@ViewBag.Username';
+    </script>
+    <script src="~/Content/js/uped/uped.js"></script>
+}

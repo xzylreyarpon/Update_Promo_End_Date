@@ -1,0 +1,80 @@
+﻿<div class="sidebar-container">
+    <div class="sidebar">
+        <ul class="sidebar-menu-list text-secondary scrollbar-macosx">
+            <li class="sidebar-head d-md-none d-flex">
+                <img class="navbar-logo mr-2" src="~/Content/images/nav-logo.png" />
+                <span class="system-name text-condensed">
+                    @System.Configuration.ConfigurationManager.AppSettings["FullAppName"]
+                </span>
+            </li>
+            @{
+                System.Data.DataTable dataModule = new System.Data.DataTable();
+                dataModule = ViewBag.ModuleList;
+
+                if (dataModule != null)
+                {
+                    for (int ctr = 0; ctr < dataModule.Rows.Count; ctr++)
+                    {
+                        if (dataModule.Rows[ctr]["IS_SHOWN"].ToString() == "1")
+                        {
+                            if (dataModule.Rows[ctr]["CHILD_NO"].ToString() == "0" && dataModule.Rows[ctr]["PARENT_ID"].ToString() == "0")
+                            {
+                                <li class="sidebar-menu" data-page-title="@dataModule.Rows[ctr]["MODULE_NAME"].ToString()">
+                                    <a class="sidebar-link" href="..@dataModule.Rows[ctr]["MODULE_PAGE"].ToString()" d data-toggle="tooltip" title="@dataModule.Rows[ctr]["MODULE_NAME"].ToString()" d data-placement="right"></a>
+                                    <span class="menu-icon">
+                                        <i class="@dataModule.Rows[ctr]["ICON"].ToString() fa-fw"></i>
+                                    </span>
+                                    <span class="menu-text">
+                                        @dataModule.Rows[ctr]["MODULE_NAME"].ToString()
+                                    </span>
+                                </li>
+                            }
+                            else
+                            {
+                                if (dataModule.Rows[ctr]["PARENT_ID"].ToString() == "0")
+                                {
+                                    <li class="sidebar-menu sidebar-menu-dropdown" data-toggle="collapse" href="#@dataModule.Rows[ctr]["MODULE_ID"].ToString()">
+                                        <a class="sidebar-link" data-toggle="tooltip" title="@dataModule.Rows[ctr]["MODULE_NAME"].ToString()" data-placement="right" data-target="@dataModule.Rows[ctr]["MODULE_ID"].ToString()"></a>
+                                        <span class="menu-icon">
+                                            <i class="@dataModule.Rows[ctr]["ICON"].ToString() fa-fw"></i>
+                                        </span>
+                                        <span class="menu-text">
+                                            @dataModule.Rows[ctr]["MODULE_NAME"].ToString()
+                                        </span>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li id="@dataModule.Rows[ctr]["PARENT_ID"].ToString()" class="sidebar-submenu-list panel-collapse collapse">
+
+                                        @for (int i = ctr; i < dataModule.Rows.Count; i++)
+                                        {
+                                            if (dataModule.Rows[i]["PARENT_ID"].ToString() != "0")
+                                            {
+                                                <div class="sidebar-submenu" data-page-title="@dataModule.Rows[i]["MODULE_NAME"].ToString()">
+                                                    <a class="sidebar-link" href="..@dataModule.Rows[i]["MODULE_PAGE"].ToString()" data-toggle="tooltip" title=" @dataModule.Rows[i]["MODULE_NAME"].ToString()" data-placement="right"></a>
+                                                    <span class="submenu-icon">
+                                                        <i class="@dataModule.Rows[i]["ICON"].ToString() fa-fw"></i>
+                                                    </span>
+                                                    <span class="submenu-text" sub-module-name="Sub Report">
+                                                        @dataModule.Rows[i]["MODULE_NAME"].ToString()
+                                                    </span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                break;
+                                            }
+                                        }
+
+                                    </li>
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        </ul>
+    </div>
+    <div class="sidebar-overlay"></div>
+</div>

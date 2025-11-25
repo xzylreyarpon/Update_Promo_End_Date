@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KCC.MIS.Core.ConHelper.ManagedOracle</name>
+    </assembly>
+    <members>
+        <member name="T:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle">
+            <summary>
+            used to connect to database and manipulates data
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.paramCollection">
+            <summary>
+            contains all oracle parameters
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.oraCon">
+            <summary>
+            holds the oracle properties and other objects
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.con">
+            <summary>
+            holds the oracle connection object
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.dr">
+            <summary>
+            holds the data that was used after fetching data from database
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.oracleParam">
+            <summary>
+            holds single oracle parameter to be added to parameterCollection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.host">
+            <summary>
+            host name of oracle connection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.uid">
+            <summary>
+            username to be used for oracle database connection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.pwd">
+            <summary>
+            password to be used for oracle database connection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.cat">
+            <summary>
+            catalog/schema used in oracle database
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.port">
+            <summary>
+            port used for oracle connection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.oraTransaction">
+            <summary>
+            holds oracle transaction
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.transactionStatus">
+            <summary>
+            will identify if oracle transaction was used or not
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle"/> class
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.#ctor(System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle"/> class
+            </summary>
+            <param name="host">IP address or host name of oracle database</param>
+            <param name="port">port of oracle database</param>
+            <param name="uId">username used for oracle connection</param>
+            <param name="pwd">password used for oracle connection</param>
+            <param name="catalog">catalog/schema of oracle database</param>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.ParamCollection">
+            <summary>
+            Sets oracle parameter to list of oracle parameters
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Cmd">
+            <summary>
+            Gets or sets the oracle command to be used within one certain connection
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Host">
+            <summary>
+            Sets Host name or IP Address of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.UID">
+            <summary>
+            Sets Username of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Password">
+            <summary>
+            Sets Password of Database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Catalog">
+            <summary>
+            Sets Catalog of Database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Port">
+            <summary>
+            Sets port of Database
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.ParamClear">
+            <summary>
+            clears the parameter collection
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Dispose">
+            <summary>
+            disposes all used variables and used objects
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Object)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">Object value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Int64)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">string value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Decimal)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">Decimal value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Double)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">Double value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.String)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">string value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Int32)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">integer value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object)">
+            <summary>
+            This will add to SQL parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.GetData(System.String,System.Data.CommandType)">
+            <summary>
+            Gets Data from oracle Database
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+            <returns>returns DataTable that contains list of data</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.GetValue(System.String,System.Data.CommandType,System.Int32)">
+            <summary>
+            Get object that contains specific single value
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+            <param name="returnIndex">index of output</param>
+            <returns>returns a single object</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.GetValue(System.String,System.Data.CommandType)">
+            <summary>
+            Get Value
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+            <returns>returns object from database</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Execute(System.String,System.Data.CommandType)">
+            <summary>
+            Execute a query string or store procedure
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Execute(System.String,System.Data.CommandType,System.String)">
+            <summary>
+            Execute a query string or store procedure
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+            /// <param name="returnParameter">index of returned value</param>
+            <returns>returns an object from database</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.ExecuteNoCommit(System.String,System.Data.CommandType)">
+            <summary>
+            executes transaction without committing it
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.ExecuteNoCommit(System.String,System.Data.CommandType,System.String)">
+            <summary>
+            executes transaction without committing it
+            </summary>
+            <param name="commandText">command text used in oracle command either query string or name of package and procedure</param>
+            <param name="commandType">command type to be used for executing command</param>
+            <param name="returnValue">Oracle parameter name of expected returned value</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Rollback">
+            <summary>
+            rolls back or cancels the previous transaction
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.Commit">
+            <summary>
+            commits or saves the previous transaction
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.OpenConnection">
+            <summary>
+            opens oracle connection if connection was still closed
+            </summary>
+            <returns>returns instantiated/opened oracle connection</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.StartTransaction">
+            <summary>
+            specifies that new transaction will be started
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.CommandOracle.CloseConnection">
+            <summary>
+            closes oracle connection if state is alive and no transaction using it
+            </summary>
+        </member>
+        <member name="T:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle">
+            <summary>
+            Oracle Connection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.con">
+            <summary>
+            Oracle Connection
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.host">
+            <summary>
+            Hostname or IP address of database
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.uid">
+            <summary>
+            Username or User id of database
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.pwd">
+            <summary>
+            Password of database
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.cat">
+            <summary>
+            Catalog of database
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.port">
+            <summary>
+            Port of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.Host">
+            <summary>
+            Sets Hostname or IP address of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.UID">
+            <summary>
+            Sets Username or User id of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.Password">
+            <summary>
+            Sets Password of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.Catalog">
+            <summary>
+            Sets Catalog of database
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.Port">
+            <summary>
+            Sets Port of database
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.ManagedOracle.ConnectionOracle.GetConnection">
+            <summary>
+            This method create SQL connection string
+            </summary>
+            <returns>return SQL connection string</returns>
+        </member>
+    </members>
+</doc>

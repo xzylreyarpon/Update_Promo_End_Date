@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KCC.MIS.Core.ConHelper.Interface</name>
+    </assembly>
+    <members>
+        <member name="T:KCC.MIS.Core.ConHelper.Interface.IConnection">
+            <summary>
+            Connection Interface
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.Interface.IConnection.Host">
+            <summary>
+            Sets host name of you DATABASE
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.Interface.IConnection.UID">
+            <summary>
+            Sets Username or User id of the HOST
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.Interface.IConnection.Password">
+            <summary>
+            Sets Password of the HOST
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.Interface.IConnection.Catalog">
+            <summary>
+            Sets Catalog of the HOST
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.Interface.IConnection.Port">
+            <summary>
+            Sets Port of the HOST
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.IConnection.GetConnection">
+            <summary>
+            This method will create connection string
+            </summary>
+            <returns>return connection string</returns>
+        </member>
+        <member name="T:KCC.MIS.Core.ConHelper.Interface.ICommand">
+            <summary>
+            Command Interface
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.ConHelper.Interface.ICommand.ParamCollection">
+            <summary>
+            Sets the parameters
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.Dispose">
+            <summary>
+            Dispose of the object
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.ParamClear">
+            <summary>
+            Clear all data on parameters
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.Execute(System.String,System.Data.CommandType)">
+            <summary>
+            This method will execute any command string
+            </summary>
+            <param name="strCmd">SQL/Oracle command string</param>
+            <param name="cmdType">SQL/Oracle command type</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Object)">
+            <summary>
+            This will add to parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">DataBase type of the parameter</param>
+            <param name="paramValue">Object value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Int64)">
+            <summary>
+            This will add to parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">long value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Double)">
+            <summary>
+            This will add to parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">Double value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Decimal)">
+            <summary>
+            This will add to parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">Decimal value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.String)">
+            <summary>
+            This will add to parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">string value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object,System.Int32)">
+            <summary>
+            This will add to oracle parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+            <param name="paramValue">string value of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.AddToParamCollection(System.String,System.Data.ParameterDirection,System.Object)">
+            <summary>
+            This will add to parameter collection
+            </summary>
+            <param name="paramName">name of the parameter</param>
+            <param name="direction">Direction of the parameter</param>
+            <param name="dataBaseType">database type of the parameter</param>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.Execute(System.String,System.Data.CommandType,System.String)">
+            <summary>
+            This Method will executed and return a value as object
+            </summary>
+            <param name="strCmd">SQL/Oracle command string</param>
+            <param name="cmdType">SQL/Oracle command type</param>.
+            <param name="rtnParam">SQL/Oracle return value name</param>
+            <returns>Return object</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.GetData(System.String,System.Data.CommandType)">
+            <summary>
+            This method will get data
+            </summary>
+            <param name="strCmd">SQL/Oracle command string</param>
+            <param name="cmdType">SQL/Oracle command type</param>
+            <returns>Return DataTable</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.GetValue(System.String,System.Data.CommandType,System.Int32)">
+            <summary>
+            This method will get value as object
+            </summary>
+            <param name="strCmd">SQL/Oracle command string</param>
+            <param name="cmdType">SQL/Oracle command type</param>
+            <param name="rtnIndex">SQL/Oracle Index of return value</param>
+            <returns>Return object</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.ConHelper.Interface.ICommand.GetValue(System.String,System.Data.CommandType)">
+            <summary>
+            This method will get value as object
+            </summary>
+            <param name="strCmd">SQL/Oracle command string</param>
+            <param name="cmdType">SQL/Oracle command type</param>
+            <returns>Return object</returns>
+        </member>
+    </members>
+</doc>

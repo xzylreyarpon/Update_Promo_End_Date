@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KCC.MIS.Core.HTTPFileUpload</name>
+    </assembly>
+    <members>
+        <member name="T:KCC.MIS.Core.HTTPFileUpload.FileUpload">
+            <summary>
+            Class to upload file to HTTP server
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.HTTPFileUpload.FileUpload.proxyPort">
+            <summary>
+            port proxy field
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.HTTPFileUpload.FileUpload.proxyAddress">
+            <summary>
+            address proxy field
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.HTTPFileUpload.FileUpload.userName">
+            <summary>
+            username field
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.HTTPFileUpload.FileUpload.password">
+            <summary>
+            password field
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.HTTPFileUpload.FileUpload.url">
+            <summary>
+            url field
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:KCC.MIS.Core.HTTPFileUpload.FileUpload"/> class.
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.FileUpload.ProxyPort">
+            <summary>
+            <para>Gets or sets port for the proxy server</para>
+            <para>Default : 8080</para>
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.FileUpload.ProxyAddress">
+            <summary>
+            <para>Gets or sets address for the proxy server</para>
+            <para>Default : 172.16.1.3</para>
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.FileUpload.UserName">
+            <summary>
+            Gets or sets username for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.FileUpload.Password">
+            <summary>
+            Gets or sets for password for network credentials; will disregard if anonymous user
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.FileUpload.URL">
+            <summary>
+            Gets the url of the current addressS
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.Upload(System.String,System.String,System.String)">
+            <summary>
+            Method to upload file to server using base 64 string
+            </summary>
+            <param name="url">URL address of the complete remote address</param>
+            <param name="base64File">base 64 string representation of the file to be uploaded</param>
+            <param name="fileName">complete name of the file</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.Upload(System.String,System.Byte[],System.String)">
+            <summary>
+            Method to upload file to server using byte array file
+            </summary>
+            <param name="url">URL address of the remote address</param>
+            <param name="fileInBytes">byte array representation of the file to be uploaded</param>
+            <param name="fileName">complete name of the file</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.SegmentedUpload(System.String,System.IO.Stream,System.String)">
+            <summary>
+            Method to upload file to server in 1kb chunks
+            </summary>
+            <param name="url">URL address of the remote address</param>
+            <param name="fileStream">stream equivalent of the file to be uploaded</param>
+            <param name="fileName">name of the file to be uploaded</param>
+            <returns>HTTP response string from server</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.FileToBase64(System.String)">
+            <summary>
+            Method to convert file to base 64 string
+            </summary>
+            <param name="file">complete name of the file</param>
+            <returns>string value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.Base64ToByteArray(System.String)">
+            <summary>
+            Method to convert file to base 64 string
+            </summary>
+            <param name="base64File">base 64 file string</param>
+            <returns>string value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.FileUpload.FileToByteArray(System.String)">
+            <summary>
+            method to convert file to byte array
+            </summary>
+            <param name="file">complete name of the file</param>
+            <returns>byte array representation of the file</returns>
+        </member>
+        <member name="T:KCC.MIS.Core.HTTPFileUpload.HTTPUpload">
+            <summary>
+            Abstract class for uploading file to HTTP server
+            </summary>s
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.ProxyPort">
+            <summary>
+            Gets or sets port for the proxy server
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.ProxyAddress">
+            <summary>
+            Gets or sets address for the proxy server
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.UserName">
+            <summary>
+            Gets or sets username for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.Password">
+            <summary>
+            Gets or sets for password for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.URL">
+            <summary>
+            Gets or sets URL of the remote HTTP server
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.UploadToServer(System.Byte[],System.String)">
+            <summary>
+            Method to upload file to http server
+            </summary>
+            <param name="fileInBytes">file in byte array</param>
+            <param name="fileName">name of the file to be uploaded</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.SegmentedFileUploadToServer(System.IO.Stream,System.String)">
+            <summary>
+            Method to upload file(s) to server via chunks
+            </summary>
+            <param name="fileStream">stream equivalent of the file to be uploaded</param>
+            <param name="fileName">name of the file to be uploaded</param>
+            <returns>HTTP response string from server</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.FileToBase64(System.String)">
+            <summary>
+            method to convert file to base 64 string
+            </summary>
+            <param name="fileName">complete file name</param>
+            <returns>base 64 string</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.Base64ToByteArray(System.String)">
+            <summary>
+            method to convert file to byte array
+            </summary>
+            <param name="fileBase64">base 64 file string</param>
+            <returns>base 64 string</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.HTTPFileUpload.HTTPUpload.FileToByteArray(System.String)">
+            <summary>
+            method to convert file to byte array
+            </summary>
+            <param name="fileName">complete file name</param>
+            <returns>base 64 string</returns>
+        </member>
+    </members>
+</doc>

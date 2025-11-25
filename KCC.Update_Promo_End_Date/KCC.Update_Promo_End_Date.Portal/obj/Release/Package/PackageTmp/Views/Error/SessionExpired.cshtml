@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "Internal Server Error";
+}
+
+<div class="error-page-container error-500">
+    <main class="error-details">
+        <img class="error-image" title="Internal Server Error" alt="Error 500" src="@Url.Content("~/Content/images/sessionexpired.png")" />
+        <content class="text-container">
+            <h4>
+                Session has expired
+                <small class="text-muted">:(</small>
+            </h4>
+            <p><small>To reconnect, please login again.</small></p>
+        </content>
+    </main>
+</div>

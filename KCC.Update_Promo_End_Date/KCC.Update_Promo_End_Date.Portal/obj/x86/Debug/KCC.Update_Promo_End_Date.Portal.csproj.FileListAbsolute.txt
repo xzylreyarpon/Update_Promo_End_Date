@@ -1,0 +1,2 @@
+C:\Users\MIS\source\repos\KCC.Update_Promo_End_Date\KCC.Update_Promo_End_Date\KCC.Update_Promo_End_Date.Portal\obj\x86\Debug\KCC.Update_Promo_End_Date.Portal.csprojAssemblyReference.cache
+C:\Users\MIS\source\repos\KCC.Update_Promo_End_Date\KCC.Update_Promo_End_Date\KCC.Update_Promo_End_Date.Portal\obj\x86\Debug\KCC.Update_Promo_End_Date.Portal.csproj.CoreCompileInputs.cache

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KCC.MIS.Core.EventLogEngine</name>
+    </assembly>
+    <members>
+        <member name="T:KCC.MIS.Core.EventLogEngine.Event">
+            <summary>
+            Class that represents the Event Object used to log events such as Errors, Warning, Info and etc.
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.EventLogEngine.Event.Log(System.Object,System.Runtime.ExceptionServices.FirstChanceExceptionEventArgs,System.Diagnostics.EventLogEntryType)">
+            <summary>
+            Method that will create an Windows Application Log from a First Chance Exception Event
+            </summary>
+            <param name="sender">Object sender of the event</param>
+            <param name="errorEventArgs">Event arguments of the sender</param>
+            <param name="type">Type of the Event Log Entry</param>
+        </member>
+        <member name="M:KCC.MIS.Core.EventLogEngine.Event.Log(System.Object,System.UnhandledExceptionEventArgs,System.Diagnostics.EventLogEntryType)">
+            <summary>
+            Method that will create an Windows Application Log from a Unhandled Exception Event
+            </summary>
+            <param name="sender">Object sender of the event</param>
+            <param name="errorEventArgs">Event arguments of the sender</param>
+            <param name="type">Type of the Event Log Entry</param>
+        </member>
+        <member name="M:KCC.MIS.Core.EventLogEngine.Event.Log(System.String,System.Diagnostics.EventLogEntryType)">
+            <summary>
+            Method that will create an Windows Application Log from stack trace, can be called in catch block
+            </summary>
+            <param name="stackTrace">Stack trace message of the event</param>
+            <param name="type">Type of the Event Log Entry</param>
+        </member>
+        <member name="M:KCC.MIS.Core.EventLogEngine.Event.Log(System.Exception,System.Diagnostics.EventLogEntryType)">
+            <summary>
+            Method that will create an Windows Application Log from Exception, can be called in catch block
+            </summary>
+            <param name="exception">Exception object of the event</param>
+            <param name="type">Type of the Event Log Entry</param>
+        </member>
+    </members>
+</doc>

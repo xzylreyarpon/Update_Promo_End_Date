@@ -1,0 +1,43 @@
+﻿<div class="inner-forms">
+    <div class="wrapper row">
+        <section class="forms">
+            <table id="tblModuleAccess" style="width: 100%;" class="table table-hover" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Module - Action</th>
+                        <th>User Role Access</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalAddRoleAccess" tabindex="-1" role="dialog" aria-labelledby="modalAddRoleAccessLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalAddRoleAccessLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cbxModuleAccess">Module Access</label>
+                    <select id="cbxModuleAccess" class="selectpicker" data-live-search="true" data-title="Select Module Access"></select>
+                </div>
+                <div class="form-group">
+                    <label for="cbxUserRoleAccess">User Role Access</label>
+                    <select id="cbxUserRoleAccess" class="selectpicker" data-live-search="true" data-title="Select User Role Access"></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button id="btnSubmitRoleAccess" btn-process="add" type="button" class="btn btn-primary"><i class="fa fa-plus" aria-hidden="true"></i> Add</button>
+            </div>
+        </div>
+    </div>
+</div>

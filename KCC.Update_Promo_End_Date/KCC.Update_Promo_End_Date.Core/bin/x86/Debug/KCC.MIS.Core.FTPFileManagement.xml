@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>KCC.MIS.Core.FTPFileManagement</name>
+    </assembly>
+    <members>
+        <member name="T:KCC.MIS.Core.FTPFileManagement.FileMananger">
+            <summary>
+            Class to upload file to HTTP server
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.FTPFileManagement.FileMananger.userName">
+            <summary>
+            username field
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.FTPFileManagement.FileMananger.password">
+            <summary>
+            password field
+            </summary>
+        </member>
+        <member name="F:KCC.MIS.Core.FTPFileManagement.FileMananger.url">
+            <summary>
+            url field
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.FTPFileManagement.FileMananger.UserName">
+            <summary>
+            Gets or sets username for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.FTPFileManagement.FileMananger.Password">
+            <summary>
+            Gets or sets for password for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.FTPFileManagement.FileMananger.URL">
+            <summary>
+            Gets the url of the current addressS
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.Upload(System.String,System.String,System.String)">
+            <summary>
+            Method to upload file to server using base 64 string
+            </summary>
+            <param name="url">URL address of the complete remote address</param>
+            <param name="base64File">base 64 string representation of the file to be uploaded</param>
+            <param name="fileName">complete name of the file</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.Upload(System.String,System.Byte[],System.String)">
+            <summary>
+            Method to upload file to server using byte array file
+            </summary>
+            <param name="url">URL of the ftp server</param>
+            <param name="fileInBytes">byte array representation of the file to be uploaded</param>
+            <param name="fileName">complete name of the file</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.Remove(System.String,System.String)">
+            <summary>
+            removes physical file from server
+            </summary>
+            <param name="url">URL of the ftp server</param>
+            <param name="fileName">name of file to download</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.Download(System.String,System.String,System.String)">
+            <summary>
+            download physical file from server
+            </summary>
+            <param name="url">URL of the ftp server</param>
+            <param name="fileName">name of file to download</param>
+            <param name="localDestnDir">local destination directory to save the file</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.ListFiles(System.String)">
+            <summary>
+            Method to list directory contents from ftp server
+            </summary>
+            <param name="url">URL of the ftp server</param>
+            <returns>array of strings</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.FileLastModified(System.String,System.String)">
+            <summary>
+            Method to get the file's recent modified date from ftp server
+            </summary>
+            <param name="url">URL of the ftp server</param>
+            <param name="fileName">Name of file to get the last modified date</param>
+            <returns>string value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FileMananger.FileToBase64(System.String)">
+            <summary>
+            Method to convert file to base 64 string
+            </summary>
+            <param name="fileName">complete name of the file</param>
+            <returns>string valueS</returns>
+        </member>
+        <member name="T:KCC.MIS.Core.FTPFileManagement.FTPMananger">
+            <summary>
+            Abstract class for uploading file to HTTP server
+            </summary>s
+        </member>
+        <member name="P:KCC.MIS.Core.FTPFileManagement.FTPMananger.UserName">
+            <summary>
+            Gets or sets username for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.FTPFileManagement.FTPMananger.Password">
+            <summary>
+            Gets or sets for password for network credentials
+            </summary>
+        </member>
+        <member name="P:KCC.MIS.Core.FTPFileManagement.FTPMananger.URL">
+            <summary>
+            Gets or sets URL of the remote FTP server
+            </summary>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.UploadToServer(System.Byte[],System.String)">
+            <summary>
+            Method to upload file to ftp server
+            </summary>
+            <param name="fileInBytes">file in byte array</param>
+            <param name="fileName">name of the file to be uploaded</param>
+            <returns>boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.DeleteFromServer(System.String)">
+            <summary>
+            removes a file from ftp server
+            </summary>
+            <param name="fileName">file name of item to be deleted</param>
+            <returns>returns boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.DownloadFromServer(System.String,System.String)">
+            <summary>
+            download a file from ftp server
+            </summary>
+            <param name="fileName">file name of item to be deleted</param>
+            <param name="localDestnDir">local destination directory to save the file</param>
+            <returns>returns boolean value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.ListFilesFromServer">
+            <summary>
+            Method to list directory contents from ftp server
+            </summary>
+            <returns>string array</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.FileLastModifiedFromServer(System.String)">
+            <summary>
+            Method to get the file's recent modified date from ftp server
+            </summary>
+            <param name="fileName">name of the file to get last modified date</param>
+            <returns>string value</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.FileToBase64(System.String)">
+            <summary>
+            method to convert file to base 64 string
+            </summary>
+            <param name="fileName">name of file to convert into base 64 string </param>
+            <returns>base 64 string</returns>
+        </member>
+        <member name="M:KCC.MIS.Core.FTPFileManagement.FTPMananger.Base64ByteArray(System.String)">
+            <summary>
+            method to convert file from  base 64 string to byte array
+            </summary>
+            <param name="fileBase64">base 64 string representation of the file</param>
+            <returns>base 64 string</returns>
+        </member>
+    </members>
+</doc>

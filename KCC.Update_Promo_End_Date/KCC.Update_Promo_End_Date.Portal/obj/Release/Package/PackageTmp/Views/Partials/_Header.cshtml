@@ -1,0 +1,59 @@
+﻿<nav class="navbar fixed-top navbar-expand-lg">
+    <!-- Sidebar toggle -->
+    <a class="sidebar-toggle mr-0 mr-md-3" href="#">
+        <!-- Uncomment if using icon -->
+        <!-- <i class="fa fa-fw fa-bars"></i> -->
+    </a>
+
+    <!-- Brand and logo -->
+    <a class="navbar-brand" href="/">
+        <img class="navbar-logo d-none d-md-block mr-2" src="~/Content/images/nav-logo.png" alt="Logo" />
+        <span class="system-name d-none d-md-block text-condensed">
+            @System.Configuration.ConfigurationManager.AppSettings["FullAppName"]
+        </span>
+    </a>
+
+    <!-- Right-side navigation -->
+    <div class="navbar-nav flex-row ml-md-auto nav-container-right">
+        <ul class="nav">
+            <!-- Live DateTime -->
+            @*<li class="nav-item">
+            <small id="liveDateTime" class="text-white fst-italic me-3" style="font-size: 0.9rem"></small>
+        </li>*@
+
+            <!-- UPED Notifications Dropdown -->
+            <li id="navUped" class="nav-item dropdown notif-nav" data-toggle="tooltip" data-placement="left" title="Promo End Date Updates">
+                <span class="dropdown-toggle position-relative" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-lg fa-bullhorn"></i>
+                    <span id="lblUpedCnt" class="badge badge-danger notif-badge position-absolute">0</span>
+                </span>
+                <div id="lstUped" class="dropdown-menu dropdown-menu-right notif-menu">
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-center text-primary fw-bold" href="#" id="showAllUped">
+                        Show all data
+                    </a>
+                </div>
+            </li>
+
+
+
+            <!-- User dropdown -->
+            <li class="nav-item dropdown">
+                <a id="username" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    @ViewBag.Username <i class="fa fa-caret-down ml-2"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="username">
+                    @* Uncomment if using change password *@
+                    @*<a class="dropdown-item" href="#">
+                    <i class="fa fa-fw mr-2 fa-lock"></i>Change Password
+                </a>*@
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#" id="btnLogout">
+                        <i class="fa fa-fw mr-2 fa-power-off"></i>Logout
+                    </a>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</nav>

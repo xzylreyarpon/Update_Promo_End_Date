@@ -1,0 +1,114 @@
+﻿@model List<KCC.Update_Promo_End_Date.Core.Model.UpedModel>
+<p id="searchErrorMessage" class="text-muted" style="display: none;"></p>
+
+@if (Model != null && Model.Any())
+{
+    <text>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 px-2">
+            <!-- Select All Checkbox -->
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="selectAllCheckbox" />
+                <label class="form-check-label fw-semibold" for="selectAllCheckbox">
+                    Select All Promotions
+                </label>
+            </div>
+
+            <!-- CRT Ticket Input -->
+            <div class="position-relative mb-2" style="max-width: 280px;">
+                <div class="input-group">
+                    <span class="input-group-text">CRT-</span>
+                    <input type="text" class="form-control" id="ticketNo" name="ticket_no" maxlength="10" autocomplete="off" placeholder="Ex. 12345" />
+                    <button type="button" class="btn btn-outline-success" id="validateTicketBtn">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+                <div id="ticketValidationResult" class="mt-1 text-sm position-absolute start-0 w-100" style="z-index: 10;"></div>
+            </div>
+        </div>
+    </text>
+
+    foreach (var promo in Model)
+    {
+        <text>
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-light border-bottom d-flex justify-content-between align-items-center px-4 py-3 shadow-sm rounded-top">
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3">
+                    <div class="form-check m-0">
+                        <input class="form-check-input promo-checkbox" type="checkbox" id="checkbox-@promo.PromoDisplayId" style="transform: scale(1.4); margin-top: 0.3rem;" />
+                    </div>
+                    <div>
+                        <label class="form-check-label mb-1 text-dark fw-bold fs-4" for="checkbox-@promo.PromoDisplayId">
+                            Promo ID: @promo.PromoId
+                            <div class="text-muted fs-6">Click checkbox to update this promo</div>
+                        </label>
+                    </div>
+                </div>
+
+                <span class="badge bg-primary text-white px-5 py-3 rounded-pill shadow-sm" style="font-size: 1.0rem; font-weight: 700;">
+                    <i class="fa-solid fa-database me-2"></i> Promo Display ID: @promo.PromoDisplayId
+                </span>
+            </div>
+
+
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Start Date</label>
+                        <input class="form-control form-control-sm" readonly value="@promo.StartDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">End Date</label>
+                        <input class="form-control form-control-sm" readonly value="@promo.NewEndDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">New End Date</label>
+                        <input type="text"
+                               class="form-control form-control-sm new-end-date"
+                               placeholder="Select date"
+                               data-promo-id="@promo.PromoDisplayId"
+                               data-promo-id-value="@promo.PromoId"
+                               value="@promo.NewEndDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control form-control-sm" readonly rows="2">@promo.Description</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </text>
+    }
+
+    <text>
+        <div class="d-flex justify-content-end mt-3">
+            <button type="button" class="btn btn-primary btn-sm px-4" id="updateButton">Update</button>
+        </div>
+    </text>
+}
+else
+{
+    <p class="text-muted">No valid promo records found.</p>
+}
+
+<div class="position-relative">
+    <!-- Other elements like the ticket input and button -->
+    <div id="ticketValidationResult" class="position-absolute text-sm"></div>
+</div>
+
+
+<!-- Modal for promo details -->
+<div class="modal fade" id="promoDetailsModal" tabindex="-1" aria-labelledby="promoDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="promoDetailsLabel">Promo Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="promoModalBody">
+                <!-- Promo data loaded dynamically here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Content/js/uped/uped.js" defer></script>

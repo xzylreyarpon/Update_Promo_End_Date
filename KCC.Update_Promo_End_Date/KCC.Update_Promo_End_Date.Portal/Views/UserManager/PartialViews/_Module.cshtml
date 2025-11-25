@@ -1,0 +1,65 @@
+﻿<div class="inner-forms">
+    <div class="wrapper row">
+        <section class="forms">
+            <table id="tblModules" style="width: 100%;" class="table table-hover" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Description</th>
+                        <th>Module Page</th>
+                        <th>Parent</th>
+                        <th>Sort No.</th>
+                        <th>Status</th>
+                        <th>Shown</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+        <form class="forms">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="txtModuleName">Module Name</label>
+                    <input type="text" class="form-control form-control-sm" id="txtModuleName" maxlength="50">
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="txtModulePage">Module Page</label>
+                    <input type="text" class="form-control form-control-sm" id="txtModulePage" maxlength="50">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="txtModuleDescription">Description</label>
+                <textarea class="form-control form-control-sm" style="resize: none" id="txtModuleDescription" maxlength="100"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="cbxModuleParent">Parent Module</label><br />
+                    <select id="cbxModuleParent" class="selectpicker" style="width: 100%" data-live-search="true" data-title="Select Parent"></select>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="txtModuleIcon">Icon Class</label>
+                    <input id="txtModuleIcon" class="form-control form-control-sm" maxlength="50" placeholder="Ex. fa fa-fw fa-plus">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <label for="txtModuleSortNo">Sort Number</label>
+                    <input type="text" class="form-control form-control-sm numbers-only" id="txtModuleSortNo" maxlength="10">
+                </div>
+                <div class="col-md-2">
+                    <label for="chkModuleStatus">Status</label><br />
+                    <input id="chkModuleStatus" type="checkbox" checked data-on-text="Active" data-off-text="Inactive" data-on-color="success" data-off-color="danger">
+                </div>
+                <div class="col-md-2">
+                    <label for="chkModuleIsShown">Shown</label><br />
+                    <input id="chkModuleIsShown" type="checkbox" checked data-on-text="Yes" data-off-text="No" data-on-color="success" data-off-color="danger">
+                </div>
+            </div>
+            <hr />
+            <div class="mt-3">
+                <button id="btnClearModuleForm" type="reset" class="btn btn-dark mr-2 mb-2">Clear</button>
+                <button id="btnSubmitModule" btn-process="add" type="button" class="btn btn-primary mb-2"><i class="fa fa-plus" aria-hidden="true"></i> Add Module</button>
+            </div>
+        </form>
+    </div>
+</div>

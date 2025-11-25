@@ -1,0 +1,185 @@
+﻿<h4 class="text-font-light">@ViewBag.Title</h4>
+
+<div id="usermanager" class="row pt-2">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a id="users-tab" href="#users" data-toggle="tab" class="list-group-item list-group-item-action active">
+                <i class="fa fa-fw fa-user" aria-hidden="true"></i> &nbsp;Users
+            </a>
+            <a id="module-tab" href="#module" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-puzzle-piece" aria-hidden="true"></i> &nbsp;Module
+            </a>
+            <a href="#action" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-bolt" aria-hidden="true"></i> &nbsp; Action
+            </a>
+            <a href="#module-action" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-gears" aria-hidden="true"></i> &nbsp;Module Action
+            </a>
+            <a href="#user-role" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-book" aria-hidden="true"></i> &nbsp;User Role
+            </a>
+            <a href="#user-access" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-universal-access" aria-hidden="true"></i> &nbsp;User Access
+            </a>
+            <a href="#module-access" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-address-card" aria-hidden="true"></i> &nbsp;Module Access
+            </a>
+            <a href="#data-access" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-hdd-o" aria-hidden="true"></i> &nbsp;Data Access
+            </a>
+            <a href="#hierarchy-identifier" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-sitemap" aria-hidden="true"></i> &nbsp;Hierarchy Identifier
+            </a>
+            <a href="#data-identifier" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-table" aria-hidden="true"></i> &nbsp;Data Identifier
+            </a>
+            <a href="#organization-hierarchy" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-building" aria-hidden="true"></i> &nbsp;Organization Hierarchy
+            </a>
+            <a href="#data-hierarchy" class="list-group-item list-group-item-action">
+                <i class="fa fa-fw fa-database" aria-hidden="true"></i> &nbsp;Data Hierarchy
+            </a>
+        </div>
+        <hr class="list-group-divider" />
+    </div>
+    <div class="col-md-9 form-container">
+        <div class="tab-content">
+            <!-- USERS -->
+            <div class="jumbotron tab-pane fade show active" id="users" role="tabpanel">
+                <header class="header">
+                    <h5>Users</h5>
+                    <button id="btnUserPageToggle" type="button" class="next-page-toggle ml-2 btn btn-primary btn-sm" data-button-id="#btnUserPageToggle" data-on="Add User" data-off="View Users">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add User
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_Users.cshtml")
+            </div>
+            <!-- MODULE -->
+            <div class="jumbotron tab-pane fade" id="module" role="tabpanel">
+                <header class="header">
+                    <h5>Module</h5>
+                    <button id="btnModulePageToggle" type="button" class="next-page-toggle ml-2 btn btn-primary btn-sm" data-button-id="#btnModulePageToggle" data-on="Add Module" data-off="View Modules">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add Module
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_Module.cshtml")
+            </div>            
+            <!-- ACTION -->
+            <div class="jumbotron tab-pane fade" id="action" role="tabpanel">
+                <header class="header">
+                    <h5>Action</h5>
+                    <button id="btnActionPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddAction">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add Action
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_Action.cshtml")
+            </div>
+            <!-- MODULE ACTION -->
+            <div class="jumbotron tab-pane fade" id="module-action" role="tabpanel">
+                <header class="header">
+                    <h5>Module Action</h5>
+                    <button id="btnModuleActionPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddModuleAction">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_ModuleAction.cshtml")
+            </div>
+            <!-- USER ROLE -->
+            <div class="jumbotron tab-pane fade" id="user-role" role="tabpanel">
+                <header class="header">
+                    <h5>User Role</h5>
+                    <button id="btnRolePageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddUserRole">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add Role
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_Role.cshtml")
+            </div>
+            <!-- USER ACCESS -->
+            <div class="jumbotron tab-pane fade" id="user-access" role="tabpanel">
+                <header class="header">
+                    <h5>User Access</h5>
+                    <button id="btnUserAccessPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddUserAccess">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_UserAccess.cshtml")
+            </div>
+            <!-- ROLE ACCESS -->
+            <div class="jumbotron tab-pane fade" id="module-access" role="tabpanel">
+                <header class="header">
+                    <h5>Module Access</h5>
+                    <button id="btnRoleAccessPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddRoleAccess">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_ModuleAccess.cshtml")
+            </div>      
+            <!-- DATA ACCESS -->
+            <div class="jumbotron tab-pane fade" id="data-access" role="tabpanel">
+                <header class="header">
+                    <h5>Data Access</h5>
+                    <button id="btnDataAccessPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddDataAccess">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_DataAccess.cshtml")
+            </div>            
+            <!-- HIERARCHY IDENTIFIER -->
+            <div class="jumbotron tab-pane fade" id="hierarchy-identifier" role="tabpanel">
+                <header class="header">
+                    <h5>Hierarchy Identifier</h5>
+                    <button id="btnHierIdnPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddHierIdn">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_HierarchyIdentifier.cshtml")
+            </div>            
+            <!-- DATA IDENTIFIER -->
+            <div class="jumbotron tab-pane fade" id="data-identifier" role="tabpanel">
+                <header class="header">
+                    <h5>Data Identifier</h5>
+                    <button id="btnDataIdnPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddDataIdn">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_DataIdentifier.cshtml")
+            </div>            
+            <!-- ORGANIZATION HIERARCHY -->
+            <div class="jumbotron tab-pane fade" id="organization-hierarchy" role="tabpanel">
+                <header class="header">
+                    <h5>Org Hierarchy</h5>
+                    <button id="btnOrgHierPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddOrgHier">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_OrganizationHierarchy.cshtml")
+            </div>            
+            <!-- DATA HIERARCHY -->
+            <div class="jumbotron tab-pane fade" id="data-hierarchy" role="tabpanel">
+                <header class="header">
+                    <h5>Data Hierarchy</h5>
+                    <button id="btnDataHierPageToggle" type="button" class="modal-toggle ml-2 btn btn-primary btn-sm" data-toggle="modal" data-target="#modalAddDataHier">
+                        <i class="fa fa-plus" aria-hidden="true"></i> Add
+                    </button>
+                    <hr />
+                </header>
+                @Html.Partial("~/Views/UserManager/PartialViews/_DataHierarchy.cshtml")
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/Content/js/usermanager/usermanager.js")
+}
